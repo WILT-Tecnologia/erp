@@ -1,0 +1,37 @@
+<div class="flex flex-col gap-3 pt-4">
+  <p class="m-0 text-sm opacity-70">
+    Rotas abaixo de <code class="font-mono">{{ prefix() }}</code
+    >. As alterações são aplicadas ao salvar.
+  </p>
+
+  <app-data-grid
+    [columns]="columns"
+    [statusFn]="statusFn"
+    (statusToggle)="toggle($event)"
+    [data]="sortedRows()"
+    [persistKey]="persistKey()"
+    emptyMessage="Nenhuma rota filha cadastrada."
+  >
+    <button
+      gridToolbarActions
+      mat-flat-button
+      color="primary"
+      type="button"
+      class="w-full! md:w-auto! self-start!"
+      (click)="add.emit()"
+    >
+      <mat-icon>add</mat-icon>
+      Adicionar rota filha
+    </button>
+    <ng-template #rowActions let-row>
+      <button mat-menu-item type="button" (click)="edit.emit(row)">
+        <mat-icon>edit</mat-icon>
+        <span>Editar</span>
+      </button>
+      <button mat-menu-item type="button" (click)="remove(row)" class="grid-action-danger">
+        <mat-icon>delete</mat-icon>
+        <span>Excluir</span>
+      </button>
+    </ng-template>
+  </app-data-grid>
+</div>

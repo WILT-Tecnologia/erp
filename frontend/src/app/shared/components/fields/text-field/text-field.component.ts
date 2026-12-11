@@ -19,6 +19,18 @@ import { BaseFieldComponent } from '../base-field.component';
         display: contents;
       }
 
+      /* Prefixo de texto fica dentro do infix (junto do input) para o label flutuante continuar alinhado à esquerda. */
+      :host ::ng-deep mat-form-field.has-prefix-text .mat-mdc-form-field-infix {
+        display: flex;
+        align-items: baseline;
+      }
+
+      :host ::ng-deep mat-form-field.has-prefix-text .field-prefix-text {
+        flex: none;
+        white-space: nowrap;
+        opacity: 0.6;
+      }
+
       :host ::ng-deep mat-form-field.has-projected-prefix .mat-mdc-form-field-infix,
       :host ::ng-deep mat-form-field.has-projected-suffix .mat-mdc-form-field-infix {
         position: relative;
@@ -66,4 +78,6 @@ export class TextFieldComponent extends BaseFieldComponent<string> {
   readonly suffixClass = input<string>('');
   readonly suffixTooltip = input<string>('');
   readonly readOnly = input(false);
+  /** Texto fixo exibido antes do valor (ex.: `/admin/`), fora do conteúdo editável. */
+  readonly prefixText = input<string | null>(null);
 }

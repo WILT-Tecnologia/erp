@@ -96,6 +96,11 @@ export class TenantUserService {
     return of(updated as TenantUser).pipe(delay(300));
   }
 
+  setStatus(id: string, status: TenantUser['status']): Observable<TenantUser> {
+    mockUsers = mockUsers.map((item) => (item.id === id ? { ...item, status } : item));
+    return of(mockUsers.find((item) => item.id === id)!).pipe(delay(300));
+  }
+
   delete(id: string): Observable<void> {
     mockUsers = mockUsers.filter((user) => user.id !== id);
     return of(undefined).pipe(delay(300));

@@ -7,9 +7,7 @@
       {{ currentStage().label }}
     </span>
     @if (contact().value > 0) {
-      <span class="text-sm font-bold text-secondary">
-        R$ {{ formatCurrency(contact().value) }}
-      </span>
+      <span class="text-sm font-bold text-secondary"> R$ {{ formatCurrency(contact().value) }} </span>
     }
     <span class="block w-full text-xl font-semibold">{{ contact().name }}</span>
     <span class="block w-full text-sm font-normal text-on-surface-variant">
@@ -65,9 +63,7 @@
         </div>
 
         <div>
-          <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
-            Anotações
-          </div>
+          <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-on-surface-variant">Anotações</div>
           <mat-form-field appearance="outline" class="w-full">
             <textarea
               matInput
@@ -156,7 +152,11 @@
                 } @else {
                   <mat-icon class="text-on-surface-variant">check_box_outline_blank</mat-icon>
                 }
-                <div class="flex-1 text-sm" [class.line-through]="task.done" [class.text-on-surface-variant]="task.done">
+                <div
+                  class="flex-1 text-sm"
+                  [class.line-through]="task.done"
+                  [class.text-on-surface-variant]="task.done"
+                >
                   {{ task.label }}
                 </div>
                 @if (task.due_date) {

@@ -45,7 +45,7 @@ export class OrganizationsPageComponent implements OnInit {
     { key: 'slug', label: 'Slug', sortable: true },
     { key: 'plan', label: 'Plano', valueFn: (row) => row.plan?.name ?? 'Sem plano' },
     { key: 'owner_admin', label: 'Responsável', valueFn: (row) => row.owner_admin?.name ?? '—' },
-    { key: 'status', label: 'Status', sortable: true, valueFn: (row) => STATUS_LABELS[row.status] },
+    { key: 'status', label: 'Status', type: 'status', sortable: true, valueFn: (row) => STATUS_LABELS[row.status] },
   ];
 
   ngOnInit(): void {
@@ -157,22 +157,24 @@ export class OrganizationsPageComponent implements OnInit {
     });
   }
 
+  readonly statusFn = (row: Organization): boolean => row.status === 'active';
+
   toggleStatus(organization: Organization): void {
     const action$ =
-      organization.status === 'suspended'
+      organization.status !== 'active'
         ? this.organizationService.activate(organization.slug)
         : this.organizationService.suspend(organization.slug);
 
     action$.subscribe({
       next: () => {
         this.notification.success(
-          organization.status === 'suspended' ? 'Organização reativada.' : 'Organização suspensa.',
+          organization.status !== 'active' ? 'Organização ativada.' : 'Organização desativada.',
         );
         this.load();
       },
       error: () =>
         this.notification.error(
-          organization.status === 'suspended' ? 'Erro ao reativar organização.' : 'Erro ao suspender organização.',
+          organization.status !== 'active' ? 'Erro ao ativar organização.' : 'Erro ao desativar organização.',
         ),
     });
   }

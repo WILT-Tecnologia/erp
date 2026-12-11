@@ -36,7 +36,7 @@ export class MenuRoutesPageComponent implements OnInit {
     { key: 'slug', label: 'Rota', sortable: true, valueFn: (row) => row.slug ?? '—', monospace: true },
     { key: 'category', label: 'Categoria', sortable: true },
     { key: 'icon', label: 'Ícone', type: 'icon', valueFn: (row) => row.icon ?? '' },
-    { key: 'parent', label: 'Item pai', valueFn: (row) => row.parent?.title ?? '—' },
+    { key: 'children_count', label: 'Rotas filhas', valueFn: (row) => String(row.children_count ?? 0) },
     { key: 'sort_order', label: 'Ordem', sortable: true },
   ];
 
@@ -47,7 +47,12 @@ export class MenuRoutesPageComponent implements OnInit {
   load(): void {
     this.loading.set(true);
     this.menuRouteService
-      .list({ page: this.pageIndex() + 1, perPage: this.pageSize(), search: this.searchTerm || undefined })
+      .list({
+        page: this.pageIndex() + 1,
+        perPage: this.pageSize(),
+        search: this.searchTerm || undefined,
+        roots: true,
+      })
       .subscribe({
         next: (response) => {
           this.menuRoutes.set(response.data);
@@ -71,10 +76,7 @@ export class MenuRoutesPageComponent implements OnInit {
   }
 
   openCreate(): void {
-    const ref = this.dialog.open(MenuRouteFormDialogComponent, {
-      width: '480px',
-      data: { menuRoutes: this.menuRoutes() },
-    });
+    const ref = this.dialog.open(MenuRouteFormDialogComponent, { data: {} });
     ref.afterClosed().subscribe((value) => {
       if (!value) return;
       this.menuRouteService.create(value).subscribe({
@@ -82,16 +84,21 @@ export class MenuRoutesPageComponent implements OnInit {
           this.notification.success('Item de menu criado com sucesso.');
           this.load();
         },
-        error: () => this.notification.error('Erro ao criar item de menu.'),
+        error: (error) => this.notification.error(error?.error?.message ?? 'Erro ao criar item de menu.'),
       });
     });
   }
 
-  openEdit(menuRoute: MenuRoute): void {
-    const ref = this.dialog.open(MenuRouteFormDialogComponent, {
-      width: '480px',
-      data: { menuRoute, menuRoutes: this.menuRoutes() },
+  openEdit(row: MenuRoute): void {
+    // A listagem não traz os filhos — busca o item completo antes de abrir o dialog.
+    this.menuRouteService.get(row.id).subscribe({
+      next: (menuRoute) => this.openEditDialog(menuRoute),
+      error: () => this.notification.error('Erro ao carregar item de menu.'),
     });
+  }
+
+  private openEditDialog(menuRoute: MenuRoute): void {
+    const ref = this.dialog.open(MenuRouteFormDialogComponent, { data: { menuRoute } });
     ref.afterClosed().subscribe((value) => {
       if (!value) return;
       this.menuRouteService.update(menuRoute.id, value).subscribe({
@@ -99,7 +106,7 @@ export class MenuRoutesPageComponent implements OnInit {
           this.notification.success('Item de menu atualizado com sucesso.');
           this.load();
         },
-        error: () => this.notification.error('Erro ao atualizar item de menu.'),
+        error: (error) => this.notification.error(error?.error?.message ?? 'Erro ao atualizar item de menu.'),
       });
     });
   }
@@ -115,8 +122,24 @@ export class MenuRoutesPageComponent implements OnInit {
           this.notification.success('Item de menu excluído.');
           this.load();
         },
-        error: () => this.notification.error('Erro ao excluir item de menu.'),
+        error: (error) => this.notification.error(error?.error?.message ?? 'Erro ao excluir item de menu.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: MenuRoute): boolean => row.is_active;
+
+  toggleStatus(menuRoute: MenuRoute): void {
+    const activate = !menuRoute.is_active;
+    this.menuRouteService.update(menuRoute.id, { is_active: activate }).subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Item de menu ativado.' : 'Item de menu desativado.');
+        this.load();
+      },
+      error: (error) =>
+        this.notification.error(
+          error?.error?.message ?? (activate ? 'Erro ao ativar item de menu.' : 'Erro ao desativar item de menu.'),
+        ),
     });
   }
 }

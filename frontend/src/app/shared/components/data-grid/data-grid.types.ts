@@ -5,8 +5,17 @@ export interface GridColumn<T = unknown> {
   valueFn?: (row: T) => string;
   /** Largura máxima de truncamento (ellipsis), sobrepõe o padrão de 280px. */
   maxWidth?: string;
-  /** 'icon' renderiza o valor dentro de um <mat-icon> em vez de texto puro. */
-  type?: 'text' | 'icon';
+  /**
+   * 'icon' renderiza o valor dentro de um <mat-icon> em vez de texto puro.
+   * 'status' renderiza o valor sempre como badge: boolean-like (Sim/Não,
+   * Ativo/Inativo...) em verde/vermelho, qualquer outro texto em laranja.
+   */
+  type?: 'text' | 'icon' | 'status';
+  /**
+   * Por padrão valores boolean-like viram badge verde/vermelho e números são
+   * coloridos pelo sinal. `false` desativa essa coloração automática.
+   */
+  tone?: false;
   /** Classe aplicada ao <mat-icon> quando type === 'icon'. */
   iconClass?: string;
   /**

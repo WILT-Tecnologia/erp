@@ -1,6 +1,8 @@
 <div class="flex flex-col gap-4">
   <app-data-grid
     [columns]="columns"
+    [statusFn]="statusFn"
+    (statusToggle)="toggleStatus($event)"
     [data]="organizations()"
     [loading]="loading()"
     [serverSide]="true"
@@ -38,16 +40,12 @@
         <mat-icon>edit</mat-icon>
         <span>Editar</span>
       </button>
-      <button mat-menu-item (click)="toggleStatus(row)">
-        <mat-icon>{{ row.status === 'suspended' ? 'play_arrow' : 'pause' }}</mat-icon>
-        <span>{{ row.status === 'suspended' ? 'Reativar' : 'Suspender' }}</span>
-      </button>
-      <button mat-menu-item (click)="remove(row)" class="text-error!" [style.color]="'var(--mat-sys-error)'">
-        <mat-icon [style.color]="'var(--mat-sys-error)'">delete</mat-icon>
+      <button mat-menu-item (click)="remove(row)" class="grid-action-danger">
+        <mat-icon>delete</mat-icon>
         <span>Excluir</span>
       </button>
-      <button mat-menu-item (click)="forceRemove(row)" class="text-error!" [style.color]="'var(--mat-sys-error)'">
-        <mat-icon [style.color]="'var(--mat-sys-error)'">delete_forever</mat-icon>
+      <button mat-menu-item (click)="forceRemove(row)" class="grid-action-danger">
+        <mat-icon>delete_forever</mat-icon>
         <span>Excluir permanentemente</span>
       </button>
     </ng-template>

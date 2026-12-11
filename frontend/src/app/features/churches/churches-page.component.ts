@@ -36,6 +36,7 @@ export class ChurchesPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => (row.status === 'active' ? 'Ativa' : 'Inativa'),
     },
@@ -97,6 +98,19 @@ export class ChurchesPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir igreja.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Church): boolean | null => row.status === 'active';
+
+  toggleStatus(row: Church): void {
+    const activate = !this.statusFn(row);
+    this.churchService.setStatus(row.id, activate ? 'active' : 'inactive').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Igreja ativada.' : 'Igreja desativada.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar igreja.' : 'Erro ao desativar igreja.'),
     });
   }
 }

@@ -62,6 +62,7 @@ export class EventsPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => STATUS_LABELS[row.status],
     },

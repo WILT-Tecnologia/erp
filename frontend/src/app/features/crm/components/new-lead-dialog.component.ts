@@ -6,7 +6,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Modal } from '../../../layout/modal/modal';
 import { EmailFieldComponent } from '../../../shared/components/fields/email-field/email-field.component';
 import { NumberFieldComponent } from '../../../shared/components/fields/number-field/number-field.component';
-import { SelectFieldComponent, type SelectFieldOption } from '../../../shared/components/fields/select-field/select-field.component';
+import {
+  SelectFieldComponent,
+  type SelectFieldOption,
+} from '../../../shared/components/fields/select-field/select-field.component';
 import { TextFieldComponent } from '../../../shared/components/fields/text-field/text-field.component';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { ASSIGNEES, type ContactFormValue, type ContactStage, STAGES } from '../contact.model';
@@ -15,8 +18,14 @@ export interface NewLeadDialogData {
   organizationId: string;
 }
 
-const STAGE_OPTIONS: SelectFieldOption<ContactStage>[] = STAGES.map((stage) => ({ value: stage.id, label: stage.label }));
-const ASSIGNEE_OPTIONS: SelectFieldOption<string>[] = ASSIGNEES.map((assignee) => ({ value: assignee, label: assignee }));
+const STAGE_OPTIONS: SelectFieldOption<ContactStage>[] = STAGES.map((stage) => ({
+  value: stage.id,
+  label: stage.label,
+}));
+const ASSIGNEE_OPTIONS: SelectFieldOption<string>[] = ASSIGNEES.map((assignee) => ({
+  value: assignee,
+  label: assignee,
+}));
 
 @Component({
   selector: 'app-new-lead-dialog',

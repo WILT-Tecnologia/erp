@@ -31,9 +31,7 @@ export interface ConfirmDialogData {
   requirePassword?: boolean;
 }
 
-export type ConfirmDialogResult =
-  | { confirmed: true; confirmation?: string; password?: string }
-  | { confirmed: false };
+export type ConfirmDialogResult = { confirmed: true; confirmation?: string; password?: string } | { confirmed: false };
 
 const COMPACT_WIDTH = 'clamp(320px, 30vw, 480px)';
 

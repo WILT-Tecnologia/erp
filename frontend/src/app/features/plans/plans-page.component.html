@@ -1,6 +1,8 @@
 <div class="flex flex-col gap-4">
   <app-data-grid
     [columns]="columns"
+    [statusFn]="statusFn"
+    (statusToggle)="toggleStatus($event)"
     [data]="plans()"
     [loading]="loading()"
     [serverSide]="true"
@@ -11,7 +13,13 @@
     (searchChange)="onSearch($event)"
     persistKey="plans"
   >
-    <button gridToolbarActions mat-flat-button color="primary" class="w-full! md:w-auto! self-start!" (click)="openCreate()">
+    <button
+      gridToolbarActions
+      mat-flat-button
+      color="primary"
+      class="w-full! md:w-auto! self-start!"
+      (click)="openCreate()"
+    >
       <mat-icon>add</mat-icon>
       Novo plano
     </button>
@@ -20,8 +28,8 @@
         <mat-icon>edit</mat-icon>
         <span>Editar</span>
       </button>
-      <button mat-menu-item (click)="remove(row)" class="text-error!" [style.color]="'var(--mat-sys-error)'">
-        <mat-icon [style.color]="'var(--mat-sys-error)'">delete</mat-icon>
+      <button mat-menu-item (click)="remove(row)" class="grid-action-danger">
+        <mat-icon>delete</mat-icon>
         <span>Excluir</span>
       </button>
     </ng-template>

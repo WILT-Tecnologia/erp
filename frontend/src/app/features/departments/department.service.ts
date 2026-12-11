@@ -107,6 +107,11 @@ export class DepartmentService {
     return of(updated as Department).pipe(delay(300));
   }
 
+  setStatus(id: string, status: Department['status']): Observable<Department> {
+    mockDepartments = mockDepartments.map((item) => (item.id === id ? { ...item, status } : item));
+    return of(mockDepartments.find((item) => item.id === id)!).pipe(delay(300));
+  }
+
   delete(id: string): Observable<void> {
     mockDepartments = mockDepartments.filter((department) => department.id !== id);
     return of(undefined).pipe(delay(300));

@@ -2,12 +2,7 @@
   <div class="flex flex-col gap-4">
     <mat-form-field appearance="fill" class="w-full!" subscriptSizing="dynamic">
       <mat-icon matPrefix>search</mat-icon>
-      <input
-        matInput
-        [ngModel]="searchTerm()"
-        (ngModelChange)="searchTerm.set($event)"
-        placeholder="Buscar ícone..."
-      />
+      <input matInput [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" placeholder="Buscar ícone..." />
       @if (searchTerm()) {
         <button matSuffix mat-icon-button aria-label="Limpar busca" (click)="searchTerm.set('')">
           <mat-icon>close</mat-icon>

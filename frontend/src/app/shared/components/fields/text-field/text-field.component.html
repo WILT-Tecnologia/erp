@@ -1,7 +1,8 @@
 <mat-form-field
   [appearance]="appearance()"
-  [floatLabel]="floatLabel()"
+  [floatLabel]="prefixText() ? 'always' : floatLabel()"
   class="w-full!"
+  [class.has-prefix-text]="!!prefixText()"
   [class.has-projected-prefix]="hasIconPrefix()"
   [class.has-projected-suffix]="hasIconSuffix()"
 >
@@ -10,6 +11,10 @@
   }
 
   <ng-content select="[matPrefix]"></ng-content>
+
+  @if (prefixText(); as prefix) {
+    <span class="field-prefix-text">{{ prefix }}</span>
+  }
 
   <input
     matInput

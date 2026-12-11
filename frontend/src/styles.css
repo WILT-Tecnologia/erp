@@ -50,6 +50,8 @@
   --color-on-tertiary-container: var(--mat-sys-on-tertiary-container);
   --color-tertiary-fixed: var(--mat-sys-tertiary-fixed);
   --color-tertiary-fixed-dim: var(--mat-sys-tertiary-fixed-dim);
+  /* Tom 60 da paleta tertiary (laranja claro), ver styles_theme-colors.scss. */
+  --color-tertiary-60: #d47b00;
   --color-on-tertiary-fixed: var(--mat-sys-on-tertiary-fixed);
   --color-on-tertiary-fixed-variant: var(--mat-sys-on-tertiary-fixed-variant);
 
@@ -172,4 +174,96 @@
   .app-modal-animated.cdk-overlay-pane {
     transition: none;
   }
+}
+
+/*
+ * app-modal com mat-tab-group no conteúdo: o cabeçalho das abas fica fixo e
+ * apenas o corpo da aba ativa rola. Modais sem abas mantêm o scroll padrão
+ * no corpo do modal.
+ */
+.app-modal-body:has(> .mat-mdc-tab-group) {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.app-modal-body > .mat-mdc-tab-group {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.app-modal-body > .mat-mdc-tab-group > .mat-mdc-tab-header {
+  flex-shrink: 0;
+}
+
+.app-modal-body > .mat-mdc-tab-group > .mat-mdc-tab-body-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.app-modal-body > .mat-mdc-tab-group > .mat-mdc-tab-body-wrapper > .mat-mdc-tab-body-active {
+  overflow-y: auto;
+}
+
+.app-modal-body > .mat-mdc-tab-group .mat-mdc-tab-body-content {
+  padding-bottom: 1rem;
+}
+
+/*
+ * Tons semânticos do app-data-grid e dos campos select/radio (ver cell-tone.util.ts):
+ * positivo → verde, negativo → vermelho, neutro/status → laranja (tertiary.60).
+ * light-dark() segue o color-scheme definido pelo ThemeService.
+ */
+.grid-tone[data-tone='positive'] {
+  color: light-dark(#15803d, #4ade80);
+}
+
+.grid-tone[data-tone='negative'] {
+  color: light-dark(#dc2626, #f87171);
+}
+
+.grid-tone[data-tone='neutral'] {
+  color: var(--color-tertiary-60);
+}
+
+.grid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/*
+ * Menu de ações do app-data-grid: botão Ativar/Desativar no topo e item Excluir.
+ */
+.grid-status-action {
+  padding: 0.5rem 1rem;
+}
+
+.grid-status-action .mat-mdc-unelevated-button {
+  width: 100%;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.grid-status-action .mat-mdc-unelevated-button[data-active='false'] {
+  background-color: light-dark(#22c55e, #16a34a);
+}
+
+.grid-status-action .mat-mdc-unelevated-button[data-active='true'] {
+  background-color: light-dark(#808080, #6b6b6b);
+}
+
+.mat-mdc-menu-item.grid-action-danger,
+.mat-mdc-menu-item.grid-action-danger .mat-mdc-menu-item-text,
+.mat-mdc-menu-item.grid-action-danger .mat-icon {
+  color: light-dark(#dc2626, #f87171);
 }

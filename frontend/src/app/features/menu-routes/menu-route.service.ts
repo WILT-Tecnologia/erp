@@ -11,6 +11,8 @@ export interface MenuRouteListParams {
   page?: number;
   perPage?: number;
   search?: string;
+  /** Só itens raiz (sem pai) — os filhos são gerenciados dentro do cadastro do pai. */
+  roots?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -40,6 +42,7 @@ export class MenuRouteService {
     if (params.page) httpParams = httpParams.set('page', params.page);
     if (params.perPage) httpParams = httpParams.set('per_page', params.perPage);
     if (params.search) httpParams = httpParams.set('search', params.search);
+    if (params.roots) httpParams = httpParams.set('roots', 1);
 
     return this.http.get<ApiCollection<MenuRoute>>(this.baseUrl, { params: httpParams });
   }
@@ -55,7 +58,7 @@ export class MenuRouteService {
     );
   }
 
-  update(id: string, payload: MenuRouteFormValue): Observable<MenuRoute> {
+  update(id: string, payload: Partial<MenuRouteFormValue>): Observable<MenuRoute> {
     return this.http.put<ApiResource<MenuRoute>>(`${this.baseUrl}/${id}`, payload).pipe(
       map((response) => response.data),
       tap(() => this.changes.next()),

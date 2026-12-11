@@ -38,6 +38,7 @@ export class DepartmentsPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => (row.status === 'active' ? 'Ativo' : 'Inativo'),
     },
@@ -99,6 +100,19 @@ export class DepartmentsPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir departamento.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Department): boolean | null => row.status === 'active';
+
+  toggleStatus(row: Department): void {
+    const activate = !this.statusFn(row);
+    this.departmentService.setStatus(row.id, activate ? 'active' : 'inactive').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Departamento ativado.' : 'Departamento desativado.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar departamento.' : 'Erro ao desativar departamento.'),
     });
   }
 }

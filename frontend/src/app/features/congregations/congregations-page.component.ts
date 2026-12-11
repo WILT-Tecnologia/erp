@@ -36,6 +36,7 @@ export class CongregationsPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => (row.status === 'active' ? 'Ativa' : 'Inativa'),
     },
@@ -100,6 +101,19 @@ export class CongregationsPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir congregação.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Congregation): boolean | null => row.status === 'active';
+
+  toggleStatus(row: Congregation): void {
+    const activate = !this.statusFn(row);
+    this.congregationService.setStatus(row.id, activate ? 'active' : 'inactive').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Congregação ativada.' : 'Congregação desativada.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar congregação.' : 'Erro ao desativar congregação.'),
     });
   }
 }

@@ -18,7 +18,8 @@ export function acceptedTypesValidator(acceptedTypes: string[]): ValidatorFn {
   return (control) => {
     const files = (control.value ?? []) as File[];
     const invalid = files.some(
-      (file) => !acceptedTypes.some((type) => file.type === type || file.name.toLowerCase().endsWith(type.toLowerCase())),
+      (file) =>
+        !acceptedTypes.some((type) => file.type === type || file.name.toLowerCase().endsWith(type.toLowerCase())),
     );
     return invalid ? { acceptedTypes: { acceptedTypes } } : null;
   };

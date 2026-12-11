@@ -47,6 +47,7 @@ export class PlansPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => (row.status === 'active' ? 'Ativo' : 'Inativo'),
     },
@@ -123,6 +124,19 @@ export class PlansPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir plano.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Plan): boolean => row.status === 'active';
+
+  toggleStatus(plan: Plan): void {
+    const activate = plan.status !== 'active';
+    this.planService.update(plan.id, { status: activate ? 'active' : 'inactive' }).subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Plano ativado.' : 'Plano desativado.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar plano.' : 'Erro ao desativar plano.'),
     });
   }
 }

@@ -22,7 +22,7 @@ class MenuRouteController extends Controller
         $menuRoutes = MenuRoute::on('pgsql')
             ->active()
             ->roots()
-            ->with(['permissions', 'children.permissions', 'children.children.permissions'])
+            ->with(['permissions', 'childrenRecursive'])
             ->orderBy('sort_order')
             ->get();
 

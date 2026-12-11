@@ -38,7 +38,7 @@ export class MembersPageComponent implements OnInit {
     { key: 'phone', label: 'Telefone' },
     { key: 'church', label: 'Igreja', sortable: true },
     { key: 'department', label: 'Departamento', sortable: true },
-    { key: 'status', label: 'Status', sortable: true, valueFn: (row) => STATUS_LABELS[row.status] },
+    { key: 'status', label: 'Status', type: 'status', sortable: true, valueFn: (row) => STATUS_LABELS[row.status] },
   ];
 
   ngOnInit(): void {
@@ -97,6 +97,19 @@ export class MembersPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir membro.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Member): boolean | null => row.status === 'visitor' ? null : row.status === 'active';
+
+  toggleStatus(row: Member): void {
+    const activate = !this.statusFn(row);
+    this.memberService.setStatus(row.id, activate ? 'active' : 'inactive').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Membro ativado.' : 'Membro desativado.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar membro.' : 'Erro ao desativar membro.'),
     });
   }
 }

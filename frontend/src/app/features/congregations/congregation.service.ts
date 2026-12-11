@@ -92,6 +92,11 @@ export class CongregationService {
     return of(updated).pipe(delay(300));
   }
 
+  setStatus(id: string, status: Congregation['status']): Observable<Congregation> {
+    this.congregations = this.congregations.map((item) => (item.id === id ? { ...item, status } : item));
+    return of(this.congregations.find((item) => item.id === id)!).pipe(delay(300));
+  }
+
   delete(id: string): Observable<void> {
     this.congregations = this.congregations.filter((c) => c.id !== id);
     return of(undefined).pipe(delay(300));

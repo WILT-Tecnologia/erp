@@ -48,6 +48,15 @@ class MenuRoute extends Model
         return $this->hasMany(MenuRoute::class, 'parent_id')->orderBy('sort_order');
     }
 
+    /**
+     * Filhos carregados recursivamente (com permissões) em qualquer profundidade —
+     * usado pela árvore da sidebar.
+     */
+    public function childrenRecursive(): HasMany
+    {
+        return $this->children()->with(['permissions', 'childrenRecursive']);
+    }
+
     public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(PermissionDefinition::class, 'menu_route_permission');

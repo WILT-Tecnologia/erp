@@ -31,7 +31,7 @@ export class PlanService {
     return this.http.post<ApiResource<Plan>>(this.baseUrl, payload).pipe(map((response) => response.data));
   }
 
-  update(id: string, payload: PlanFormValue): Observable<Plan> {
+  update(id: string, payload: Partial<PlanFormValue>): Observable<Plan> {
     return this.http.put<ApiResource<Plan>>(`${this.baseUrl}/${id}`, payload).pipe(map((response) => response.data));
   }
 

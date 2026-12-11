@@ -5,7 +5,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { Modal } from '../../layout/modal/modal';
 import { EmailFieldComponent } from '../../shared/components/fields/email-field/email-field.component';
-import { SelectFieldComponent, type SelectFieldOption } from '../../shared/components/fields/select-field/select-field.component';
+import {
+  SelectFieldComponent,
+  type SelectFieldOption,
+} from '../../shared/components/fields/select-field/select-field.component';
 import { TextFieldComponent } from '../../shared/components/fields/text-field/text-field.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { type TenantUser, type TenantUserRole, type TenantUserStatus } from './tenant-user.model';

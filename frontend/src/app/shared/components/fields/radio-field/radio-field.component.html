@@ -1,10 +1,26 @@
 <div class="flex flex-col gap-1">
   @if (label()) {
-    <span class="text-xs text-on-surface-variant">{{ label() }}@if (isRequired) {<span class="text-error"> *</span>}</span>
+    <span class="text-xs text-on-surface-variant"
+      >{{ label() }}
+      @if (isRequired) {
+        <span class="text-error"> *</span>
+      }
+    </span>
   }
-  <mat-radio-group [formControl]="innerControl" [class.flex]="orientation() === 'horizontal'" class="gap-4" (blur)="onTouched()">
+  <mat-radio-group
+    [formControl]="innerControl"
+    [class.flex]="orientation() === 'horizontal'"
+    class="gap-4"
+    (blur)="onTouched()"
+  >
     @for (option of options(); track option.value) {
-      <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+      <mat-radio-button [value]="option.value">
+        @if (toneOf(option.label); as tone) {
+          <span class="grid-tone grid-badge" [attr.data-tone]="tone">{{ option.label }}</span>
+        } @else {
+          {{ option.label }}
+        }
+      </mat-radio-button>
     }
   </mat-radio-group>
   @if (shouldShowError) {

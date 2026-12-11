@@ -26,6 +26,7 @@ class MenuRouteSeeder extends Seeder
     {
         $categories = [
             'Administração' => [
+                'slug' => '/admin',
                 'icon' => 'security',
                 'items' => [
                     ['title' => 'Dashboard', 'slug' => '/admin/dashboard', 'icon' => 'dashboard'],
@@ -48,6 +49,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'CRM' => [
+                'slug' => '/crm',
                 'icon' => 'contacts',
                 'items' => [
                     ['title' => 'Dashboard CRM', 'slug' => '/crm/dashboard', 'icon' => 'dashboard'],
@@ -62,6 +64,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Educacional' => [
+                'slug' => '/educational',
                 'icon' => 'school',
                 'items' => [
                     ['title' => 'Dashboard Educacional', 'slug' => '/educational/dashboard', 'icon' => 'dashboard'],
@@ -149,6 +152,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Financeiro' => [
+                'slug' => '/financial',
                 'icon' => 'account_balance_wallet',
                 'items' => [
                     ['title' => 'Dashboard Financeiro', 'slug' => '/financial/dashboard', 'icon' => 'dashboard'],
@@ -185,6 +189,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Igreja' => [
+                'slug' => '/church',
                 'icon' => 'church',
                 'items' => [
                     ['title' => 'Dashboard da Igreja', 'slug' => '/church/dashboard', 'icon' => 'dashboard'],
@@ -200,6 +205,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Recursos Humanos' => [
+                'slug' => '/hr',
                 'icon' => 'badge',
                 'items' => [
                     ['title' => 'Dashboard RH', 'slug' => '/hr/dashboard', 'icon' => 'dashboard'],
@@ -215,6 +221,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Gestão de Projetos' => [
+                'slug' => '/projects',
                 'icon' => 'assignment',
                 'items' => [
                     ['title' => 'Dashboard Projetos', 'slug' => '/projects/dashboard', 'icon' => 'dashboard'],
@@ -226,6 +233,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Patrimônio' => [
+                'slug' => '/patrimony',
                 'icon' => 'inventory_2',
                 'items' => [
                     ['title' => 'Dashboard Patrimônio', 'slug' => '/patrimony/dashboard', 'icon' => 'dashboard'],
@@ -239,6 +247,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Business Intelligence' => [
+                'slug' => '/bi',
                 'icon' => 'insights',
                 'items' => [
                     ['title' => 'Dashboard BI', 'slug' => '/bi/dashboard', 'icon' => 'dashboard'],
@@ -248,6 +257,7 @@ class MenuRouteSeeder extends Seeder
                 ],
             ],
             'Configurações' => [
+                'slug' => '/settings',
                 'icon' => 'settings',
                 'items' => [
                     ['title' => 'Organização', 'slug' => '/settings/organization', 'icon' => 'domain'],
@@ -263,6 +273,8 @@ class MenuRouteSeeder extends Seeder
             ],
         ];
 
+        $rootSortOrder = 10;
+
         foreach ($categories as $category => $config) {
             $permission = PermissionDefinition::updateOrCreate(
                 ['name' => 'menu.' . str($category)->slug('_')],
@@ -272,12 +284,27 @@ class MenuRouteSeeder extends Seeder
                 ],
             );
 
-            $sortOrder = 10;
+            // Categorias com `slug` ganham um nó raiz (ex.: `/admin`) cujos filhos
+            // são os itens da categoria — cadastrados dentro do pai no CRUD.
+            // Sem `slug` (ex.: "Geral"), os itens continuam como raízes soltas.
+            if (isset($config['slug'])) {
+                $this->createRoute(
+                    ['title' => $category, 'slug' => $config['slug'], 'icon' => $config['icon'], 'children' => $config['items']],
+                    $category,
+                    $permission,
+                    $rootSortOrder,
+                    null,
+                );
+            } else {
+                $sortOrder = 10;
 
-            foreach ($config['items'] as $item) {
-                $this->createRoute($item, $category, $permission, $sortOrder, null);
-                $sortOrder += 10;
+                foreach ($config['items'] as $item) {
+                    $this->createRoute($item, $category, $permission, $sortOrder, null);
+                    $sortOrder += 10;
+                }
             }
+
+            $rootSortOrder += 10;
         }
 
         MenuRoute::withTrashed()

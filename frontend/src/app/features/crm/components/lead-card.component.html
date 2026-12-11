@@ -22,9 +22,7 @@
 
   <div class="mt-2 flex items-center justify-between gap-2">
     @if (contact().value > 0) {
-      <span class="text-sm font-bold text-secondary">
-        R$ {{ formatCurrency(contact().value) }}
-      </span>
+      <span class="text-sm font-bold text-secondary"> R$ {{ formatCurrency(contact().value) }} </span>
     } @else {
       <span class="truncate text-xs text-on-surface-variant">
         {{ contact().email || '—' }}

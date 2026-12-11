@@ -74,6 +74,8 @@ export class ReportsPageComponent {
 
   private resolvePieColors(): string[] {
     const styles = getComputedStyle(document.documentElement);
-    return PIE_COLOR_VARS.map((variable, index) => styles.getPropertyValue(variable).trim() || FALLBACK_PIE_COLORS[index]);
+    return PIE_COLOR_VARS.map(
+      (variable, index) => styles.getPropertyValue(variable).trim() || FALLBACK_PIE_COLORS[index],
+    );
   }
 }

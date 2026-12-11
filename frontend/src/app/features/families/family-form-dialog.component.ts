@@ -5,7 +5,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { Modal } from '../../layout/modal/modal';
 import { NumberFieldComponent } from '../../shared/components/fields/number-field/number-field.component';
-import { SelectFieldComponent, type SelectFieldOption } from '../../shared/components/fields/select-field/select-field.component';
+import {
+  SelectFieldComponent,
+  type SelectFieldOption,
+} from '../../shared/components/fields/select-field/select-field.component';
 import { TextFieldComponent } from '../../shared/components/fields/text-field/text-field.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { type Family, type FamilyFormValue, type FamilyStatus } from './family.model';
@@ -22,7 +25,14 @@ const STATUS_OPTIONS: SelectFieldOption<FamilyStatus>[] = [
 @Component({
   selector: 'app-family-form-dialog',
   standalone: true,
-  imports: [ReactiveFormsModule, Modal, MatButtonModule, TextFieldComponent, NumberFieldComponent, SelectFieldComponent],
+  imports: [
+    ReactiveFormsModule,
+    Modal,
+    MatButtonModule,
+    TextFieldComponent,
+    NumberFieldComponent,
+    SelectFieldComponent,
+  ],
   templateUrl: './family-form-dialog.component.html',
 })
 export class FamilyFormDialogComponent {

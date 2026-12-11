@@ -1,0 +1,57 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <app-modal [modalTitle]="isEdit ? 'Editar rota filha' : 'Nova rota filha'" (closed)="cancel()">
+    <mat-tab-group class="min-w-0 md:min-w-105" mat-stretch-tabs="false">
+      <mat-tab label="Geral">
+        <div class="flex flex-col gap-4 pt-4">
+          <app-switch-field label="Ativo" formControlName="is_active" />
+
+          <app-text-field label="Título" formControlName="title" />
+
+          <app-text-field
+            label="Rota"
+            [prefixText]="data.prefix"
+            [errorMessages]="segmentErrors"
+            formControlName="segment"
+          />
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <app-text-field
+              label="Ícone"
+              placeholder="Selecionar ícone"
+              formControlName="icon"
+              [readOnly]="true"
+              [suffixIcon]="form.controls.icon.value || 'help_outline'"
+              (click)="openIconPicker()"
+            />
+
+            <app-number-field label="Ordem" formControlName="sort_order" />
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          Rotas filhas
+          @if (children().length) {
+            <span class="ml-2 rounded-full bg-primary-container px-2 text-xs text-on-primary-container">
+              {{ children().length }}
+            </span>
+          }
+        </ng-template>
+
+        <app-menu-route-children-grid
+          [(rows)]="children"
+          [prefix]="childPrefix()"
+          persistKey="menu-route-children"
+          (add)="openChildForm()"
+          (edit)="openChildForm($event)"
+        />
+      </mat-tab>
+    </mat-tab-group>
+
+    <div modal-footer class="flex gap-2">
+      <button mat-button color="warn" type="button" (click)="cancel()">Cancelar</button>
+      <button mat-flat-button color="primary" type="submit">{{ isEdit ? 'Aplicar' : 'Adicionar' }}</button>
+    </div>
+  </app-modal>
+</form>

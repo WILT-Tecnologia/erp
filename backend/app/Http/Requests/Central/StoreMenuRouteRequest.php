@@ -2,11 +2,15 @@
 
 namespace App\Http\Requests\Central;
 
+use App\Http\Requests\Central\Concerns\ValidatesMenuRouteChildren;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Validator;
 
 class StoreMenuRouteRequest extends FormRequest
 {
+    use ValidatesMenuRouteChildren;
+
     public function authorize(): bool
     {
         return true;
@@ -31,6 +35,12 @@ class StoreMenuRouteRequest extends FormRequest
             'is_active' => ['nullable', 'boolean'],
             'permission_ids' => ['required', 'array', 'min:1'],
             'permission_ids.*' => ['uuid', 'exists:permission_definitions,id'],
+            ...$this->childrenRules(),
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(fn (Validator $v) => $this->validateChildren($v, $this->input('slug'), null));
     }
 }

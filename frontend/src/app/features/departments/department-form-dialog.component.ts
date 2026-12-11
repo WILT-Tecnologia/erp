@@ -6,7 +6,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Modal } from '../../layout/modal/modal';
 import { DescriptionFieldComponent } from '../../shared/components/fields/description-field/description-field.component';
 import { NumberFieldComponent } from '../../shared/components/fields/number-field/number-field.component';
-import { SelectFieldComponent, type SelectFieldOption } from '../../shared/components/fields/select-field/select-field.component';
+import {
+  SelectFieldComponent,
+  type SelectFieldOption,
+} from '../../shared/components/fields/select-field/select-field.component';
 import { TextFieldComponent } from '../../shared/components/fields/text-field/text-field.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { type Department, type DepartmentStatus } from './department.model';

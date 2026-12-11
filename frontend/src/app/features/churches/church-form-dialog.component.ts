@@ -7,7 +7,10 @@ import { Modal } from '../../layout/modal/modal';
 import { DateFieldComponent } from '../../shared/components/fields/date-field/date-field.component';
 import { EmailFieldComponent } from '../../shared/components/fields/email-field/email-field.component';
 import { NumberFieldComponent } from '../../shared/components/fields/number-field/number-field.component';
-import { SelectFieldComponent, type SelectFieldOption } from '../../shared/components/fields/select-field/select-field.component';
+import {
+  SelectFieldComponent,
+  type SelectFieldOption,
+} from '../../shared/components/fields/select-field/select-field.component';
 import { TextFieldComponent } from '../../shared/components/fields/text-field/text-field.component';
 import { NotificationService } from '../../shared/services/notification.service';
 import { fromIsoDate, toIsoDate } from '../../shared/utils/date.util';

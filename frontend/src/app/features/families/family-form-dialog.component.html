@@ -5,7 +5,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <app-number-field label="Nº de membros" [min]="1" formControlName="members" />
-      <app-select-field label="Status" [options]="statusOptions" formControlName="status" />
+      <app-select-field label="Status" tone="status" [options]="statusOptions" formControlName="status" />
     </div>
 
     <app-text-field label="Igreja" formControlName="church" />

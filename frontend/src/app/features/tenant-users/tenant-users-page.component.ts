@@ -38,7 +38,7 @@ export class TenantUsersPageComponent implements OnInit {
     { key: 'email', label: 'E-mail', sortable: true },
     { key: 'role', label: 'Cargo', sortable: true },
     { key: 'organization', label: 'Organização', sortable: true },
-    { key: 'status', label: 'Status', sortable: true },
+    { key: 'status', label: 'Status', type: 'status', sortable: true },
     {
       key: 'last_login_at',
       label: 'Último acesso',
@@ -103,6 +103,19 @@ export class TenantUsersPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir usuário.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: TenantUser): boolean | null => row.status === 'Ativo';
+
+  toggleStatus(row: TenantUser): void {
+    const activate = !this.statusFn(row);
+    this.userService.setStatus(row.id, activate ? 'Ativo' : 'Inativo').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Usuário ativado.' : 'Usuário desativado.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar usuário.' : 'Erro ao desativar usuário.'),
     });
   }
 }

@@ -35,6 +35,7 @@ export class FamiliesPageComponent implements OnInit {
     {
       key: 'status',
       label: 'Status',
+      type: 'status',
       sortable: true,
       valueFn: (row) => (row.status === 'active' ? 'Ativa' : 'Inativa'),
     },
@@ -96,6 +97,19 @@ export class FamiliesPageComponent implements OnInit {
         },
         error: () => this.notification.error('Erro ao excluir família.'),
       });
+    });
+  }
+
+  readonly statusFn = (row: Family): boolean | null => row.status === 'active';
+
+  toggleStatus(row: Family): void {
+    const activate = !this.statusFn(row);
+    this.familyService.setStatus(row.id, activate ? 'active' : 'inactive').subscribe({
+      next: () => {
+        this.notification.success(activate ? 'Família ativada.' : 'Família desativada.');
+        this.load();
+      },
+      error: () => this.notification.error(activate ? 'Erro ao ativar família.' : 'Erro ao desativar família.'),
     });
   }
 }

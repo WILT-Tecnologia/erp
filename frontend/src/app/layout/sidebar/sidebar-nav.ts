@@ -207,7 +207,7 @@ export function buildTenantMenuSections(
   const validPaths = collectValidPaths(routerConfig, 'organizations/:organizationId');
 
   const byCategory = new Map<string, MenuRoute[]>();
-  for (const node of menuRoutes) {
+  for (const node of unwrapModuleRoots(menuRoutes)) {
     if (node.category === 'Administração' || node.category === 'Geral') continue;
     if (!byCategory.has(node.category)) byCategory.set(node.category, []);
     byCategory.get(node.category)!.push(node);
@@ -307,7 +307,7 @@ const ADMIN_BASE_PATH = ['admin'];
 export function buildAdminMenuSections(menuRoutes: MenuRoute[], routerConfig: Routes): SidebarNavSection[] {
   const validPaths = collectValidPaths(routerConfig, 'admin');
 
-  const items = menuRoutes
+  const items = unwrapModuleRoots(menuRoutes)
     .filter((node) => node.category === 'Administração')
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((node) => buildMenuNavItem(node, validPaths, () => true, ADMIN_BASE_PATH))
@@ -325,6 +325,19 @@ export function buildAdminMenuSections(menuRoutes: MenuRoute[], routerConfig: Ro
       items,
     },
   ];
+}
+
+/**
+ * Módulos (`/admin`, `/crm`, ...) existem em `menu_routes` como nós raiz
+ * só para agrupar os itens no CRUD — a sidebar já agrupa por categoria, então
+ * o nó raiz de um único segmento com filhos é trocado pelos seus filhos.
+ */
+function unwrapModuleRoots(nodes: MenuRoute[]): MenuRoute[] {
+  return nodes.flatMap((node) => {
+    const isModuleRoot =
+      !node.parent_id && (node.slug ?? '').split('/').filter(Boolean).length === 1 && (node.children?.length ?? 0) > 0;
+    return isModuleRoot ? node.children : [node];
+  });
 }
 
 /** Every real, navigable relative path under the given top-level route segment, as `'segment/segment'` strings. */

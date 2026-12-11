@@ -10,8 +10,15 @@
     [required]="isRequired"
     (blur)="onTouched()"
   >
+    @if (!multiple() && selectedOption; as selected) {
+      <mat-select-trigger>
+        <ng-container [ngTemplateOutlet]="optionLabel" [ngTemplateOutletContext]="{ $implicit: selected.label }" />
+      </mat-select-trigger>
+    }
     @for (option of options(); track option.value) {
-      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      <mat-option [value]="option.value">
+        <ng-container [ngTemplateOutlet]="optionLabel" [ngTemplateOutletContext]="{ $implicit: option.label }" />
+      </mat-option>
     }
   </mat-select>
   @if (hint() && !shouldShowError) {
@@ -21,3 +28,11 @@
     <mat-error>{{ errorMessage }}</mat-error>
   }
 </mat-form-field>
+
+<ng-template #optionLabel let-label>
+  @if (toneOf(label); as tone) {
+    <span class="grid-tone grid-badge" [attr.data-tone]="tone">{{ label }}</span>
+  } @else {
+    {{ label }}
+  }
+</ng-template>

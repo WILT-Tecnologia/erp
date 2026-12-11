@@ -44,7 +44,7 @@ export class OrganizationSubscriptionsDialogComponent implements OnInit {
 
   readonly columns: GridColumn<Subscription>[] = [
     { key: 'plan', label: 'Plano', valueFn: (row) => row.plan?.name ?? 'Sem plano' },
-    { key: 'status', label: 'Status', valueFn: (row) => STATUS_LABELS[row.status] },
+    { key: 'status', label: 'Status', type: 'status', valueFn: (row) => STATUS_LABELS[row.status] },
     { key: 'amount', label: 'Valor', valueFn: (row) => formatCurrency(row.amount) },
     {
       key: 'current_period_start',

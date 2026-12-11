@@ -77,6 +77,11 @@ export class FamilyService {
     return of(updated).pipe(delay(300));
   }
 
+  setStatus(id: string, status: Family['status']): Observable<Family> {
+    this.families = this.families.map((item) => (item.id === id ? { ...item, status } : item));
+    return of(this.families.find((item) => item.id === id)!).pipe(delay(300));
+  }
+
   delete(id: string): Observable<void> {
     this.families = this.families.filter((f) => f.id !== id);
     return of(undefined).pipe(delay(300));

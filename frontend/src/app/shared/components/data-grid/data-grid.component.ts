@@ -28,7 +28,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
 import { GridStateService } from '../../services/grid-state.service';
+import { type CellTone, labelTone, numericTone } from '../../utils/cell-tone.util';
 import { type GridColumn, type GridPage, type GridSort } from './data-grid.types';
+
+interface CellDisplay {
+  tone: CellTone;
+  badge: boolean;
+}
 
 @Component({
   selector: 'app-data-grid',
@@ -65,10 +71,17 @@ export class DataGridComponent<T> implements OnInit, OnChanges, AfterViewInit {
   @Input() pageSizeOptions = [10, 25, 50];
   @Input() showActionsColumn = true;
   @Input() emptyMessage = 'Nenhum registro encontrado.';
+  /**
+   * Quando informado, exibe no topo do menu de ações um botão Ativar/Desativar.
+   * `true` = registro ativo (botão "Desativar"), `false` = inativo ("Ativar"),
+   * `null` = a linha não tem toggle.
+   */
+  @Input() statusFn?: (row: T) => boolean | null;
 
   @Output() searchChange = new EventEmitter<string>();
   @Output() page = new EventEmitter<GridPage>();
   @Output() sortChange = new EventEmitter<GridSort>();
+  @Output() statusToggle = new EventEmitter<T>();
 
   @ContentChild('rowActions') rowActionsTemplate?: TemplateRef<{ $implicit: T }>;
 
@@ -109,6 +122,18 @@ export class DataGridComponent<T> implements OnInit, OnChanges, AfterViewInit {
 
   valueFor(row: T, column: GridColumn<T>): string {
     return column.valueFn ? column.valueFn(row) : String((row as Record<string, unknown>)[column.key] ?? '');
+  }
+
+  toneFor(row: T, column: GridColumn<T>): CellDisplay {
+    const value = this.valueFor(row, column);
+    if (!value || column.type === 'icon' || column.tone === false) {
+      return { tone: null, badge: false };
+    }
+
+    const badgeTone = labelTone(value, column.type === 'status' ? 'status' : 'auto');
+    if (badgeTone) return { tone: badgeTone, badge: true };
+
+    return { tone: numericTone(value), badge: false };
   }
 
   onSearchChange(term: string): void {

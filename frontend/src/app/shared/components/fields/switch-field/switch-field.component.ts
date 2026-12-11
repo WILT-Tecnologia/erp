@@ -10,7 +10,10 @@ import { BaseFieldComponent } from '../base-field.component';
   imports: [ReactiveFormsModule, MatSlideToggleModule],
   template: `
     <mat-slide-toggle [formControl]="innerControl" (blur)="onTouched()">
-      {{ label() }}@if (isRequired) {<span class="text-error"> *</span>}
+      {{ label() }}
+      @if (isRequired) {
+        <span class="text-error"> *</span>
+      }
     </mat-slide-toggle>
     @if (shouldShowError) {
       <div class="mat-mdc-form-field-error text-xs text-error mt-1">{{ errorMessage }}</div>

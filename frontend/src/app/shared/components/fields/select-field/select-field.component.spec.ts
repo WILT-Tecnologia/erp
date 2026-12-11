@@ -50,7 +50,8 @@ describe('SelectFieldComponent', () => {
   it('shows the required error message once touched', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
-    const field = fixture.debugElement.query(By.directive(SelectFieldComponent)).componentInstance as SelectFieldComponent<string>;
+    const field = fixture.debugElement.query(By.directive(SelectFieldComponent))
+      .componentInstance as SelectFieldComponent<string>;
     fixture.componentInstance.control.markAllAsTouched();
     fixture.detectChanges();
     expect(field.shouldShowError).toBe(true);

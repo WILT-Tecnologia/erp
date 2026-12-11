@@ -6,7 +6,7 @@
 
     <div class="flex flex-col gap-3 md:flex-row">
       <app-select-field class="flex-1" label="Cargo" [options]="roleOptions" formControlName="role" />
-      <app-select-field class="flex-1" label="Status" [options]="statusOptions" formControlName="status" />
+      <app-select-field class="flex-1" label="Status" tone="status" [options]="statusOptions" formControlName="status" />
     </div>
 
     <app-text-field label="Organização" placeholder="Igreja Central Demo" formControlName="organization" />

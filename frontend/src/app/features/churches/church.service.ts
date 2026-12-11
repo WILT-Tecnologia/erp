@@ -116,6 +116,11 @@ export class ChurchService {
     return of(updated).pipe(delay(300));
   }
 
+  setStatus(id: string, status: Church['status']): Observable<Church> {
+    this.churches = this.churches.map((item) => (item.id === id ? { ...item, status } : item));
+    return of(this.churches.find((item) => item.id === id)!).pipe(delay(300));
+  }
+
   delete(id: string): Observable<void> {
     this.churches = this.churches.filter((c) => c.id !== id);
     return of(undefined).pipe(delay(300));

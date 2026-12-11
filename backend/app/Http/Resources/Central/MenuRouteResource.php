@@ -20,7 +20,11 @@ class MenuRouteResource extends JsonResource
             'is_active' => $this->is_active,
             'parent' => new MenuRouteResource($this->whenLoaded('parent')),
             'permissions' => PermissionDefinitionResource::collection($this->whenLoaded('permissions')),
-            'children' => MenuRouteResource::collection($this->whenLoaded('children')),
+            'children' => MenuRouteResource::collection(
+                $this->relationLoaded('childrenRecursive')
+                    ? $this->childrenRecursive
+                    : $this->whenLoaded('children')
+            ),
             'children_count' => $this->whenCounted('children'),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),

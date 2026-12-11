@@ -8,6 +8,7 @@
         <input matInput [ngModel]="searchTerm" (ngModelChange)="onSearchChange($event)" placeholder="Buscar..." />
         @if (searchTerm) {
           <button
+            type="button"
             (click)="onClearSearch()"
             mat-icon-button
             aria-label="Limpar busca"
@@ -74,7 +75,14 @@
                 valueFor(row, column)
               }}</mat-icon>
             } @else {
-              {{ valueFor(row, column) || '—' }}
+              @let display = toneFor(row, column);
+              @if (display.badge) {
+                <span class="grid-tone grid-badge" [attr.data-tone]="display.tone">{{ valueFor(row, column) }}</span>
+              } @else if (display.tone) {
+                <span class="grid-tone font-medium" [attr.data-tone]="display.tone">{{ valueFor(row, column) }}</span>
+              } @else {
+                {{ valueFor(row, column) || '—' }}
+              }
             }
           </td>
         </ng-container>
@@ -89,6 +97,7 @@
             class="text-right! w-[1%]! whitespace-nowrap! opacity-100! md:opacity-0! md:transition-opacity! md:duration-150! md:group-hover:opacity-100! md:group-focus-within:opacity-100!"
           >
             <button
+              type="button"
               mat-icon-button
               [matMenuTriggerFor]="rowActionsMenu"
               (click)="$event.stopPropagation()"
@@ -97,6 +106,21 @@
               <mat-icon>more_vert</mat-icon>
             </button>
             <mat-menu #rowActionsMenu="matMenu">
+              @if (statusFn) {
+                @let active = statusFn(row);
+                @if (active !== null) {
+                  <div class="grid-status-action">
+                    <button
+                      mat-flat-button
+                      type="button"
+                      [attr.data-active]="active"
+                      (click)="statusToggle.emit(row)"
+                    >
+                      {{ active ? 'Desativar' : 'Ativar' }}
+                    </button>
+                  </div>
+                }
+              }
               <ng-container
                 [ngTemplateOutlet]="rowActionsTemplate ?? null"
                 [ngTemplateOutletContext]="{ $implicit: row }"
